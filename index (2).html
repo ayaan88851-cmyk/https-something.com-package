@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; height:100vh; overflow:hidden;
+  background:linear-gradient(135deg,#ffdce9,#fff5f9);
+  font-family:Arial,sans-serif;
+}
+.cat{
+  position:absolute;
+  left:-180px; bottom:28%;
+  font-size:90px;
+  animation:catmove 5s ease-in-out infinite;
+}
+.box{
+  position:absolute;
+  left:42%; bottom:29%;
+  width:105px;height:85px;
+  background:#e9a1bd;border:4px solid #bd668d;border-radius:8px;
+  cursor:pointer;
+  animation:boxmove 3.5s ease-in-out infinite alternate;
+  box-shadow:0 8px 15px #b9658b44;
+}
+.box:before{
+  content:"";
+  position:absolute;left:-5px;top:-22px;
+  width:105px;height:24px;
+  background:#f2b5cc;border:4px solid #bd668d;border-radius:6px;
+}
+.ribbon{
+  position:absolute;left:50%;top:-22px;
+  width:15px;height:107px;background:#fff1f7;
+  transform:translateX(-50%);
+}
+.heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:35px}
+.hint{
+  position:absolute;bottom:12%;width:100%;text-align:center;
+  color:#ad4d76;font-size:18px;font-weight:bold;
+}
+.message{
+  position:fixed;inset:0;display:none;
+  align-items:center;justify-content:center;
+  background:#ffb5d755;backdrop-filter:blur(5px);
+}
+.card{
+  background:white;padding:35px 30px;border-radius:25px;
+  border:3px solid #ff91ba;text-align:center;
+  box-shadow:0 15px 50px #9d4f7166;
+  animation:pop .4s ease-out;
+}
+.love{font-size:clamp(34px,7vw,65px);font-weight:900;color:#ef4f91;margin:0}
+.emoji{font-size:42px;margin-bottom:15px}
+.close{
+  margin-top:20px;border:0;border-radius:18px;
+  padding:8px 18px;background:#ff91ba;color:white;cursor:pointer;
+}
+@keyframes catmove{
+  0%{left:-180px;transform:rotate(-8deg)}
+  45%{left:35%;transform:rotate(5deg)}
+  60%{left:40%;transform:rotate(-4deg)}
+  100%{left:105%;transform:rotate(8deg)}
+}
+@keyframes boxmove{
+  0%{left:32%;transform:rotate(-5deg)}
+  50%{left:48%;transform:rotate(5deg)}
+  100%{left:60%;transform:rotate(-4deg)}
+}
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="cat">🐈</div>
+
+<div class="box" onclick="openMsg()">
+  <div class="ribbon"></div>
+  <div class="heart">💗</div>
+</div>
+
+<div class="hint">click the box 💌</div>
+
+<div class="message" id="message">
+  <div class="card">
+    <div class="emoji">🥹💗</div>
+    <p class="love">LOVE YOU 3000000!!</p>
+    <div class="emoji">😭❤️‍🔥💖</div>
+    <button class="close" onclick="closeMsg()">💗</button>
+  </div>
+</div>
+
+<script>
+function openMsg(){
+  document.getElementById("message").style.display="flex";
+}
+function closeMsg(){
+  document.getElementById("message").style.display="none";
+}
+</script>
+</body>
+</html>
